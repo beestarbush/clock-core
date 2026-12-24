@@ -1,0 +1,54 @@
+<node>
+  <interface name="org.bee.Service">
+    <method name="Info">
+      <arg name="info" type="(ss)" direction="out"/>
+    </method>
+    <method name="Health">
+      <arg name="health" type="(sst)" direction="out"/>
+    </method>
+    <method name="SelfTest">
+      <arg name="results" type="a(sss)" direction="out"/>
+    </method>
+  </interface>
+  <interface name="org.bee.Clock">
+    <method name="GetState">
+      <arg name="revision" type="u" direction="out"/>
+      <arg name="snapshot_json" type="s" direction="out"/>
+    </method>
+    <method name="Dispatch">
+      <arg name="command_json" type="s" direction="in"/>
+      <arg name="result_json" type="s" direction="out"/>
+    </method>
+    <method name="GetApp">
+      <arg name="id" type="s" direction="in"/>
+      <arg name="app_json" type="s" direction="out"/>
+    </method>
+    <method name="ListMedia">
+      <arg name="media_json" type="s" direction="out"/>
+    </method>
+    <method name="UploadMedia">
+      <arg name="name" type="s" direction="in"/>
+      <arg name="fd" type="h" direction="in"/>
+      <arg name="stored_name" type="s" direction="out"/>
+      <arg name="size" type="t" direction="out"/>
+    </method>
+    <method name="OpenMedia">
+      <arg name="name" type="s" direction="in"/>
+      <arg name="fd" type="h" direction="out"/>
+    </method>
+    <signal name="StateChanged">
+      <arg name="revision" type="u"/>
+    </signal>
+    <signal name="AppChanged">
+      <arg name="id" type="s"/>
+    </signal>
+    <signal name="TimeChanged">
+      <arg name="timestamp" type="t"/>
+      <arg name="uptime" type="t"/>
+      <arg name="display" type="s"/>
+    </signal>
+    <signal name="EnvironmentChanged">
+      <arg name="sample_json" type="s"/>
+    </signal>
+  </interface>
+</node>
