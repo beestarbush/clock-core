@@ -8,3 +8,6 @@ add_executable(clock-import src/main.cpp src/Importer.cpp)
 target_compile_features(clock-import PRIVATE cxx_std_20)
 target_link_libraries(clock-import PRIVATE PkgConfig::SDBUSCPP)
 target_compile_options(clock-import PRIVATE -Wall -Wextra -Wpedantic -Werror)
+
+include(GNUInstallDirs)
+install(TARGETS clock-import RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}")
